@@ -1,0 +1,75 @@
+{
+  "name": "ht-assistant",
+  "version": "1.0.0",
+  "description": "HT_Assistant - 个人桌面助手",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "dev": "concurrently -n main,renderer \"npm run dev:main\" \"npm run dev:renderer\"",
+    "dev:main": "node scripts/dev-main.js",
+    "dev:renderer": "vite",
+    "build": "npm run build:renderer && npm run build:main",
+    "build:main": "node scripts/build-main.js",
+    "build:renderer": "vite build",
+    "start": "electron .",
+    "pack": "npm run build && electron-builder --dir",
+    "dist": "npm run build && electron-builder"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.17",
+    "docx": "^9.6.1",
+    "electron-updater": "^6.3.0",
+    "mammoth": "^1.12.0",
+    "pdf-parse": "^2.4.5",
+    "pdfkit": "^0.18.0",
+    "sql.js": "^1.11.0",
+    "uuid": "^10.0.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@types/sql.js": "^1.4.9",
+    "@types/uuid": "^10.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.1.0",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "esbuild": "^0.24.0",
+    "lucide-react": "^0.460.0",
+    "postcss": "^8.4.49",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-markdown": "^9.0.1",
+    "react-syntax-highlighter": "^15.6.1",
+    "remark-gfm": "^4.0.0",
+    "sharp": "^0.34.5",
+    "tailwindcss": "^3.4.15",
+    "to-ico": "^1.1.5",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3",
+    "zustand": "^5.0.2"
+  },
+  "build": {
+    "appId": "com.ht.assistant",
+    "productName": "HT_Assistant",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "resources/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "resources/icon.png",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "resources/icon.ico",
+      "uninstallerIcon": "resources/icon.ico"
+    }
+  }
+}
